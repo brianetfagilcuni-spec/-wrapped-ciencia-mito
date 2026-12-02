@@ -20,7 +20,7 @@ Comunicación en Ciencia de Datos · Equipo: Brianet
 
 | | Pieza 1 | Pieza 2 | Pieza 3 |
 |---|---|---|---|
-| **Pieza y formato/medio** | Reel de 40 s (video vertical, Instagram/TikTok) | Carrusel de 8 láminas, «Cómo lo verifiqué» (imágenes, Instagram) | Web interactiva con quiz y juego (GitHub Pages) |
+| **Pieza y formato/medio** | Reel de 40 s (video vertical, YouTube Shorts) | Carrusel de 8 láminas, «Cómo lo verifiqué» (imágenes, Instagram) | Web interactiva con quiz y juego (GitHub Pages) |
 | **Audiencia** | Jóvenes que comparten su Wrapped | Docentes y personas escépticas | Quien quiere jugar y comprobar |
 | **Qué aporta que las otras no** | Tres hallazgos y un mito en 40 segundos | Cómo se verificó: muestra, método, límites y fuentes de cada afirmación | Un quiz que compara tu playlist con el patrón de edad, un juego de ciencia o mito y gráficos |
 | **Acción** | Ir a la web y jugar | Revisar las fuentes y citarlas | Jugar y compartir su resultado |

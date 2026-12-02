@@ -1,18 +1,23 @@
 # Tu Wrapped te delata… ¿o no?
 
-Producto comunicativo transmedia · Comunicación en Ciencia de Datos · Brianet
+Producto comunicativo transmedia · Comunicación en Ciencia de Datos · Equipo: Brianet
 
-Qué dice la ciencia sobre tu playlist (personalidad, adolescencia, la música de tus padres) y qué es mito (el efecto Mozart).
+**Mundo:** tu playlist como espejo. Qué dice la ciencia sobre lo que escuchas (personalidad, adolescencia, la música de tus padres) y qué es mito (el efecto Mozart).
 
 | Pieza | Medio | Audiencia | Archivo |
 |---|---|---|---|
-| 1 | Reel | Jóvenes que comparten su Wrapped | `pieza-1-reel.mp4` |
-| 2 | Carrusel de Instagram | Docentes y personas escépticas | `pieza-2-carrusel-01.png` … `08.png` |
-| 3 | Web con quiz y juego | Quien quiere jugar y comprobar | `index.html` |
+| 1 | Reel de 40 s en YouTube (Shorts) | Jóvenes que comparten su Wrapped | `pieza-1-reel.mp4` |
+| 2 | Carrusel de 8 láminas en Instagram | Docentes y personas escépticas | `pieza-2-carrusel-01.png` … `08.png` |
+| 3 | Web interactiva (GitHub Pages) | Quien quiere jugar y comprobar | `index.html` |
 
-Documentos: `fichas-del-producto.pdf` (mundo, piezas, mapa, controles, guion), `informe-critico.pdf`, `mapa-del-mundo.png`, `biblia-de-cifras.md`, `accesibilidad.md`, `reel-subtitulos.srt` y `reel-subtitulos.vtt`.
+**Web publicada:** https://brianetfagilcuni-spec.github.io/-wrapped-ciencia-mito/
 
-Web: Settings → Pages → Deploy from a branch → `main` / root.
+## Documentos
+- `fichas-del-producto.pdf`: mundo, fichas de pieza, mapa, controles y guion de la exposición.
+- `informe-critico.pdf`: informe crítico del producto.
+- `mapa-del-mundo.png`: mapa del mundo.
+- `biblia-de-cifras.md`: cada cifra con su estudio, tipo de fuente y fecha de comprobación (1-12-2026).
+- `accesibilidad.md`, `reel-subtitulos.srt` y `reel-subtitulos.vtt`: accesibilidad y subtítulos del reel.
 
 ## Música del reel
-Pista instrumental original creada con código (`generar-musica.py`), 120 pulsos por minuto, con un acento sonoro en cada cambio de escena. No usa canciones ni muestras de terceros, por lo que no hay derechos de autor. Si subes el reel a Instagram o TikTok, puedes dejarla o sustituirla por audio de la biblioteca de la propia app.
+Pista instrumental original, creada con código (`generar-musica.py`). No usa canciones ni muestras de terceros.
