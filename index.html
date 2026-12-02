@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Wrapped te delata… ¿o no?</title>
+<meta name="description" content="Qué dice la ciencia sobre tu playlist y qué es mito: personalidad, adolescencia, la música de tus padres y el efecto Mozart. Con un quiz para ver qué tan de tu generación es tu música.">
+<style>
+:root{--fondo:#F6F0E8;--tarjeta:#EAE0D3;--vacio:#DDD1C3;--ambar:#9A4F30;--cian:#A64A62;--morado:#345646;--tinta:#2A2420;--suave:#6F6257}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;font-size:17px}
+main{max-width:760px;margin:0 auto;padding:0 16px 60px}
+section{padding:36px 0 8px}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.05;margin:0 0 14px;letter-spacing:-1px}
+h2{font-size:1.6rem;margin:0 0 10px;letter-spacing:-.3px}
+h2 small{display:block;font-size:.8rem;color:var(--ambar);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+p{margin:0 0 14px}
+.suave{color:var(--suave)}
+.etiqueta{color:var(--ambar);font-weight:700;letter-spacing:1.5px;font-size:.8rem;text-transform:uppercase;padding-top:28px}
+.pill{display:inline-block;background:var(--ambar);color:#F6F0E8;font-weight:800;font-size:clamp(1.8rem,8vw,2.6rem);padding:6px 26px;border-radius:40px;margin:8px 0 14px}
+.tarjeta{background:var(--tarjeta);border-radius:22px;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.card{background:var(--tarjeta);border-radius:18px;padding:14px 10px;text-align:center}
+.card b{display:block;color:var(--ambar);font-size:1.9rem;line-height:1.1}
+.card span{font-size:.8rem;color:var(--suave);display:block;margin-top:4px}
+video{width:100%;max-width:360px;display:block;margin:10px auto;border-radius:18px;background:#2A2420}
+.tira{display:flex;gap:12px;overflow-x:auto;padding:6px 0 14px;scroll-snap-type:x mandatory}
+.tira img{height:360px;width:auto;border-radius:14px;scroll-snap-align:start;flex:0 0 auto}
+.botones{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select,input{font:inherit}
+.botones button{background:var(--vacio);color:var(--tinta);border:2px solid transparent;border-radius:30px;padding:10px 16px;cursor:pointer}
+.botones button[aria-pressed="true"]{background:var(--ambar);color:#F6F0E8;font-weight:700}
+.fila{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;margin:10px 0}
+.pista{background:var(--vacio);border-radius:14px;height:38px;overflow:hidden}
+.relleno{height:100%;border-radius:14px;display:flex;align-items:center;padding-left:12px;font-weight:800;color:#F6F0E8;transition:width .5s;min-width:64px;white-space:nowrap}
+.calc label{display:block;margin:12px 0 4px;font-weight:600}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dias div{text-align:center;font-size:.75rem;color:var(--suave)}
+.dias input{width:100%;padding:10px 2px;text-align:center;border-radius:10px;border:2px solid var(--vacio);background:var(--fondo);color:var(--tinta)}
+select{width:100%;padding:12px;border-radius:12px;border:2px solid var(--vacio);background:var(--fondo);color:var(--tinta)}
+.btn{background:var(--morado);color:#F6F0E8;font-weight:800;border:0;border-radius:30px;padding:13px 26px;margin-top:16px;cursor:pointer}
+#resultado{margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;color:var(--morado);padding:8px 6px}
+td{padding:8px 6px;border-top:1px solid var(--vacio);vertical-align:top}
+a{color:var(--morado);font-weight:600}
+ul{padding-left:20px}
+li{margin-bottom:6px}
+footer{border-top:1px solid var(--vacio);margin-top:40px;padding-top:16px;font-size:.85rem;color:var(--suave)}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:2px}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){.relleno{transition:none}html{scroll-behavior:auto}}
+.slider{width:100%;accent-color:var(--ambar);margin:10px 0}.valor{font-size:2.4rem;font-weight:800;color:var(--ambar)}.nota{font-size:.9rem}.opt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.opt button{background:var(--vacio);color:var(--tinta);border:0;border-radius:30px;padding:10px 18px;cursor:pointer}.ok{color:var(--morado);font-weight:800}.no{color:var(--cian);font-weight:800}.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cg input{width:100%;padding:12px;border-radius:10px;border:2px solid var(--vacio);background:var(--fondo);color:var(--tinta)}</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="etiqueta">Datos · música, edad y personalidad</p>
+  <h1>Tu Wrapped<br>te delata…<br>¿o no?</h1>
+  <div class="pill">3 hallazgos, 1 mito</div>
+  <p>Cada diciembre, cientos de millones de personas miran su resumen musical. En 2025, <strong>más de 200 millones</strong> abrieron su Spotify Wrapped en las primeras 24 horas. Pero ¿qué dice la ciencia de tu playlist?</p>
+  <p class="suave">Esta web es una de tres piezas: un <a href="#reel">reel</a> con las ideas, un <a href="#carrusel">carrusel</a> que explica cómo se verificó y aquí, para jugar y comprobar.</p>
+</header>
+
+<section id="quiz" aria-labelledby="t-quiz">
+  <h2 id="t-quiz"><small>1 · Quiz</small>¿Qué tan de tu generación es tu playlist?</h2>
+  <p class="suave">Escribe tu año de nacimiento y el año en que salieron tus canciones favoritas (mira en Google o en la propia app). Nada sale de tu dispositivo.</p>
+  <form class="tarjeta" onsubmit="return false">
+    <label for="nac" style="font-weight:700">Año en que naciste</label>
+    <input id="nac" type="number" min="1940" max="2026" inputmode="numeric" placeholder="2008" style="width:100%;padding:12px;border-radius:10px;border:2px solid var(--vacio);background:var(--fondo);color:var(--tinta);margin:6px 0 14px">
+    <p style="font-weight:700;margin-bottom:6px">Año de salida de tus 3 canciones favoritas</p>
+    <div class="cg"><input id="c0" type="number" min="1940" max="2026" inputmode="numeric" placeholder="2019" aria-label="Año canción 1"><input id="c1" type="number" min="1940" max="2026" inputmode="numeric" placeholder="2022" aria-label="Año canción 2"><input id="c2" type="number" min="1940" max="2026" inputmode="numeric" placeholder="1995" aria-label="Año canción 3"></div>
+    <button class="btn" id="calc">Ver mi playlist</button>
+  </form>
+  <div id="rq" class="tarjeta" style="margin-top:14px" hidden aria-live="polite"></div>
+</section>
+
+<section id="mitos" aria-labelledby="t-mitos">
+  <h2 id="t-mitos"><small>2 · Juego</small>¿Ciencia o mito?</h2>
+  <div class="tarjeta">
+    <p id="mp" style="font-weight:700"></p>
+    <div class="opt" id="mo"><button data-r="ciencia">Ciencia</button><button data-r="depende">Depende</button><button data-r="mito">Mito</button></div>
+    <div id="mr" aria-live="polite"></div>
+    <button class="btn" id="mn" hidden>Siguiente</button>
+  </div>
+</section>
+
+<section id="datos" aria-labelledby="t-datos">
+  <h2 id="t-datos"><small>3 · Datos</small>Los números detrás</h2>
+  <div class="tarjeta">
+    <p style="font-weight:700">¿Cuánto tardó Wrapped en llegar a 200 millones de personas?</p>
+    <div class="fila" style="grid-template-columns:70px 1fr"><div class="suave">2024</div><div class="pista"><div class="relleno" style="width:100%;background:var(--cian);color:#F6F0E8">62 h</div></div></div>
+    <div class="fila" style="grid-template-columns:70px 1fr"><div class="suave">2025</div><div class="pista"><div class="relleno" style="width:39%;background:var(--ambar);color:#F6F0E8">24 h</div></div></div>
+    <p class="suave nota">Personas «activas» = vieron al menos una historia de Wrapped. Además, más de 500 millones de comparticiones (+41 %). Fuente: Spotify, vía TechCrunch (4-12-2025).</p>
+  </div>
+  <div class="tarjeta" style="margin-top:14px">
+    <p style="font-weight:700">¿Cuántas personas hay detrás de cada afirmación?</p>
+    <div class="fila" style="grid-template-columns:96px 1fr"><div class="suave nota">Nave 2018 (estudio 1)</div><div class="pista"><div class="relleno" style="width:100%;background:var(--ambar);color:#F6F0E8">22.252</div></div></div>
+    <div class="fila" style="grid-template-columns:96px 1fr"><div class="suave nota">Nave 2018 (estudio 2)</div><div class="pista"><div class="relleno" style="width:98.5%;background:var(--ambar);color:#F6F0E8">21.929</div></div></div>
+    <div class="fila" style="grid-template-columns:96px 1fr"><div class="suave nota">Mozart, 2010 (≈40 estudios)</div><div class="pista"><div class="relleno" style="width:13.5%;background:var(--cian);color:#F6F0E8">+3.000</div></div></div>
+    <p class="suave nota">Barras a la misma escala. El estudio de Krumhansl y Zupnick no publica la muestra en el resumen consultado, por eso no aparece.</p>
+  </div>
+</section>
+
+<section id="reel" aria-labelledby="t-reel">
+  <h2 id="t-reel"><small>4 · Pieza 1 · Reel</small>3 cosas que tu playlist dice de ti</h2>
+  <video controls playsinline preload="metadata" src="pieza-1-reel.mp4" aria-describedby="d-reel"><track kind="subtitles" srclang="es" label="Español" src="reel-subtitulos.vtt" default></video>
+  <p id="d-reel" class="suave nota">Video de 40 segundos con texto en pantalla y música original (sin voz; activa el sonido si quieres): personalidad (22.252 personas), adolescencia (≈14 años), la música de tus padres (2 picos) y el mito de Mozart.</p>
+</section>
+
+<section id="carrusel" aria-labelledby="t-carr">
+  <h2 id="t-carr"><small>5 · Pieza 2 · Carrusel</small>Cómo lo verifiqué</h2>
+  <div class="tira" tabindex="0" aria-label="Láminas del carrusel de fuentes">
+    <img src="pieza-2-carrusel-01.png" alt="Portada: Tu Wrapped te delata… ¿o no? 3 hallazgos, 1 mito.">
+    <img src="pieza-2-carrusel-02.png" alt="Tres reglas: estudios con revista, año y muestra; muestra visible; cada afirmación con su límite.">
+    <img src="pieza-2-carrusel-03.png" alt="Estudio de Nave y colegas, 2018: 22.252 personas; la música predice apertura y extraversión.">
+    <img src="pieza-2-carrusel-04.png" alt="Datos de Spotify analizados en The New York Times: los mayores fans de Creep tenían unos 14 años cuando salió.">
+    <img src="pieza-2-carrusel-05.png" alt="Krumhansl y Zupnick, 2013: dos picos, la música de tu época y la de la generación de tus padres.">
+    <img src="pieza-2-carrusel-06.png" alt="Mito: meta-análisis de unos 40 estudios, sin apoyo para que Mozart mejore la habilidad espacial.">
+    <img src="pieza-2-carrusel-07.png" alt="Lo que no prueba: relación no es causa, muestras limitadas, un ejemplo no es una ley, Wrapped no es un test.">
+    <img src="pieza-2-carrusel-08.png" alt="Lista de fuentes.">
+  </div>
+</section>
+
+<section id="fuentes" aria-labelledby="t-fuentes">
+  <h2 id="t-fuentes"><small>6 · Fuentes y límites</small>De dónde sale todo</h2>
+  <ul>
+    <li>Nave et al. (2018). <a href="https://pubmed.ncbi.nlm.nih.gov/29587129/">Musical Preferences Predict Personality</a>. <em>Psychological Science</em>, 29(7), 1145–1158.</li>
+    <li>Krumhansl y Zupnick (2013). <a href="https://www.psychologicalscience.org/journals/psychological-science/0956797613486486/">Cascading Reminiscence Bumps in Popular Music</a>. <em>Psychological Science</em>, 24(10), 2057–2068.</li>
+    <li>Pietschnig, Voracek y Formann (2010). Mozart effect–Shmozart effect: a meta-analysis. <em>Intelligence</em>, 38(3). <a href="https://sciencedaily.com/releases/2010/05/100510075415.htm">Resumen</a>.</li>
+    <li>Stephens-Davidowitz (2018), análisis de datos de Spotify en <em>The New York Times</em> (<a href="https://loopinsight.com/2018/02/12/at-what-age-do-you-form-the-strongest-attachment-to-particular-music">extracto</a>).</li>
+    <li>Spotify Wrapped 2025: <a href="https://techcrunch.com/2025/12/04/spotify-says-wrapped-2025-is-its-biggest-yet-with-200m-users-in-its-first-day">TechCrunch</a> (4-12-2025).</li>
+  </ul>
+  <div class="tarjeta" style="margin-top:14px">
+    <p><strong>Lo que esto no prueba</strong></p>
+    <ul>
+      <li>Relación no es causa: no sabemos si la música forma tu personalidad o tu personalidad elige tu música.</li>
+      <li>Los estudios son en línea o con jóvenes adultos; no representan a todo el mundo.</li>
+      <li>El dato de «Creep» es un ejemplo, no una ley.</li>
+      <li>Tu Wrapped y este quiz no son tests de personalidad.</li>
+    </ul>
+  </div>
+  <p class="suave nota" style="margin-top:14px">Cifras y fuentes comprobadas el 27 de noviembre de 2026.</p>
+</section>
+<footer><p>Producto comunicativo transmedia · Comunicación en Ciencia de Datos · autora: Brianet.</p></footer>
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  $("calc").addEventListener("click",function(){
+    var n=parseInt($("nac").value,10),r=$("rq"),t="",dentro=0,tot=0;
+    r.hidden=false;
+    if(!n||n<1940||n>2026){r.innerHTML="<p>Escribe un año de nacimiento válido.</p>";return}
+    for(var i=0;i<3;i++){
+      var y=parseInt($("c"+i).value,10);if(!y||y<1900||y>2026)continue;tot++;var e=y-n,m;
+      if(e<0)m="salió "+(-e)+" años antes de que nacieras: puede venir de la música de tu casa (el estudio de Krumhansl y Zupnick describe un segundo pico con la música de la generación de los padres).";
+      else if(e<=20){dentro++;m="salió cuando tenías "+e+" años, dentro de las dos primeras décadas de tu vida"+(e>=12&&e<=16?", cerca de los ≈14 años del ejemplo de «Creep»":"")+".";}
+      else m="salió cuando tenías "+e+" años: es menos típico en los estudios citados, pero los gustos individuales varían.";
+      t+="<p><strong>Canción "+(i+1)+" ("+y+"):</strong> "+m+"</p>";
+    }
+    if(!tot){r.innerHTML="<p>Escribe al menos el año de una canción.</p>";return}
+    t+="<p class=\"suave nota\">"+dentro+" de "+tot+" cayeron en tus primeras dos décadas de vida. Esto no es un test de personalidad ni un diagnóstico: solo compara tu playlist con un patrón que describen los estudios.</p>";
+    r.innerHTML=t;
+  });
+  var Q=[
+    ["Escuchar a Mozart mejora la inteligencia espacial.","mito","Mito. Un meta-análisis de unos 40 estudios y más de 3.000 personas no encontró apoyo para esa mejora (Pietschnig et al., 2010)."],
+    ["Lo que escuchas dice algo de tu personalidad.","depende","Depende. Con 22.252 personas, las reacciones a música desconocida predijeron diferencias de personalidad, sobre todo apertura y extraversión; pero es una relación, no una causa (Nave et al., 2018)."],
+    ["Tu gusto musical se fija sobre todo cuando eres adolescente.","ciencia","Ciencia, con límites. Los jóvenes adultos prefieren la música de sus dos primeras décadas de vida (Krumhansl y Zupnick, 2013) y, en datos de Spotify, los mayores fans de «Creep» tenían unos 14 años cuando salió; un ejemplo no es una ley."],
+    ["La música de tus padres también influye en tus gustos.","ciencia","Ciencia. Además del pico de tu época, el estudio halló otro pico con la música de la generación de sus padres, que los autores relacionan con la música en casa durante la infancia."],
+    ["Tu Spotify Wrapped es un test de personalidad.","mito","Mito. Wrapped resume lo que escuchaste; los estudios citados comparan la música con medidas de personalidad en miles de personas, y Wrapped no hace eso."]
+  ],i=0,pts=0;
+  function nq(){$("mp").textContent=(i+1)+"/5 · "+Q[i][0];$("mr").innerHTML="";$("mn").hidden=true;document.querySelectorAll("#mo button").forEach(function(b){b.disabled=false})}
+  document.querySelectorAll("#mo button").forEach(function(b){b.addEventListener("click",function(){
+    var ok=b.dataset.r===Q[i][1];if(ok)pts++;
+    document.querySelectorAll("#mo button").forEach(function(x){x.disabled=true});
+    $("mr").innerHTML="<p><span class=\""+(ok?"ok":"no")+"\">"+(ok?"¡Correcto!":"Casi.")+"</span> "+Q[i][2]+"</p>";
+    $("mn").hidden=false;$("mn").textContent=i<4?"Siguiente":"Ver resultado";
+  })});
+  $("mn").addEventListener("click",function(){
+    if(i<4){i++;nq()}else{$("mp").textContent="Resultado";$("mo").hidden=true;$("mn").hidden=true;$("mr").innerHTML="<p class=\"valor\">"+pts+"/5</p><p class=\"suave\">Ahora ya sabes leer tu Wrapped sin caer en trampas.</p><div class=\"opt\"><button id=\"sh\">Compartir mi resultado</button><button id=\"rp\">Jugar otra vez</button></div><p id=\"shm\" class=\"suave nota\" aria-live=\"polite\"></p>";
+    $("rp").onclick=function(){i=0;pts=0;$("mo").hidden=false;nq()};
+    $("sh").onclick=function(){var tx="Saqué "+pts+"/5 en ¿Ciencia o mito? sobre mi playlist. ¿Y tú?",u=location.href;
+      if(navigator.share){navigator.share({title:document.title,text:tx,url:u}).catch(function(){})}
+      else if(navigator.clipboard){navigator.clipboard.writeText(tx+" "+u).then(function(){$("shm").textContent="Copiado. Pégalo donde quieras."},function(){$("shm").textContent=tx+" "+u})}
+      else{$("shm").textContent=tx+" "+u}};
+  }
+  });
+  nq();
+})();
+</script>
+</body>
+</html>
